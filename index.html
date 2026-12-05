@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Oliva · Mediterranean kitchen & wine bar</title>
+<meta name="description" content="Casa Oliva: seasonal Mediterranean plates, natural wines and a wood-fired oven. Browse the menu and reserve a table online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f6efe3;--paper:#fbf7f0;--olive:#4b5a2a;--olive-d:#323d1b;--terra:#c2603a;--ink:#2a2418;--muted:#7a6f5c;--line:#e6dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.05}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:absolute;inset:0 0 auto;z-index:5;color:var(--cream)}
+nav{height:80px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:600 28px "Cormorant Garamond";letter-spacing:.02em}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:inherit;text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+.btn{display:inline-block;background:var(--terra);color:#fff;border:0;border-radius:2px;padding:14px 26px;font:600 14px "Work Sans";letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:#a84f2d}
+.btn.line{background:transparent;border:1px solid currentColor}
+.hero{min-height:92vh;background:
+  radial-gradient(circle at 78% 40%,rgba(194,96,58,.35),transparent 40%),
+  linear-gradient(160deg,var(--olive-d),var(--olive));color:var(--cream);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:80px}
+.hero small{letter-spacing:.2em;text-transform:uppercase;font-size:13px;opacity:.8}
+.hero h1{font-size:clamp(52px,8vw,110px);margin:16px 0 20px;font-weight:500}
+.hero h1 i{color:#f0b48f}
+.hero p{max-width:28em;font-size:18px;opacity:.9}
+.hero .cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#efe4cf 0 52%,#e3d5ba 53% 58%,#f6efe3 59% 100%);box-shadow:0 40px 80px -30px rgba(0,0,0,.5);position:relative}
+.plate svg{position:absolute;inset:18%}
+.hours{position:absolute;bottom:28px;left:0;right:0}
+.hours .wrap{display:flex;gap:40px;font-size:14px;opacity:.85;flex-wrap:wrap}
+section{padding:100px 0}
+.title{text-align:center;max-width:620px;margin:0 auto 46px}
+.title small{color:var(--terra);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600}
+.title h2{font-size:clamp(40px,5vw,62px);margin:10px 0}
+.title p{color:var(--muted)}
+.tabs{display:flex;justify-content:center;gap:6px;margin-bottom:36px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);font:500 14px "Work Sans";padding:10px 20px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--olive);border-color:var(--olive);color:var(--cream)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;max-width:900px;margin:0 auto}
+.dish{display:flex;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px dashed var(--line)}
+.dish h3{font-size:24px}.dish p{color:var(--muted);font-size:14px}
+.dish .dots{flex:1}.dish .pr{font:600 22px "Cormorant Garamond";color:var(--terra)}
+.dish .v{font-size:11px;border:1px solid var(--olive);color:var(--olive);padding:0 6px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.story{background:var(--cream)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story h2{font-size:52px;margin-bottom:18px}.story p{color:var(--muted);margin-bottom:14px}
+.stats{display:flex;gap:40px;margin-top:26px}.stats b{display:block;font:600 40px "Cormorant Garamond";color:var(--olive)}.stats span{font-size:13px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tiles div{aspect-ratio:3/4;border-radius:4px;display:flex;align-items:flex-end;padding:16px;color:var(--cream);font:500 italic 22px "Cormorant Garamond"}
+.tiles div:nth-child(1){background:linear-gradient(to top,rgba(0,0,0,.4),transparent),linear-gradient(135deg,#8a9a4f,#4b5a2a)}
+.tiles div:nth-child(2){background:linear-gradient(to top,rgba(0,0,0,.4),transparent),linear-gradient(135deg,#e08a5f,#9c4527);margin-top:40px}
+.reserve .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.reserve h2{font-size:56px}.reserve p{color:var(--muted);margin:14px 0}
+.info li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:15px}
+form{background:#fff;border:1px solid var(--line);padding:32px;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;font:inherit;border:0;border-bottom:1px solid var(--line);padding:10px 2px;background:transparent}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--terra)}
+.party{display:flex;gap:6px}
+.party button{flex:1;padding:10px 0;border:1px solid var(--line);background:#fff;font:500 15px "Work Sans";cursor:pointer;border-radius:2px}
+.party button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times button{padding:8px 12px;border:1px solid var(--line);background:#fff;font:500 14px "Work Sans";cursor:pointer;border-radius:2px}
+.times button.on{background:var(--terra);color:#fff;border-color:var(--terra)}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.full{grid-column:span 2}
+.err{color:#b23b1f;font-size:14px;min-height:20px;margin:10px 0}
+.ok{text-align:center;padding:40px 10px}.ok h3{font-size:38px;color:var(--olive);margin-bottom:10px}
+footer{background:var(--olive-d);color:var(--cream);padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:.85}
+@media(max-width:880px){nav ul{display:none}.hero .wrap,.story .wrap,.reserve .wrap,.menu{grid-template-columns:1fr}.plate{max-width:320px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.hours{position:static;padding:24px 0}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><div class="logo">Casa Oliva</div>
+<ul><li><a href="#menu">Menu</a></li><li><a href="#story">Our story</a></li><li><a href="#reserve">Visit</a></li></ul>
+<a href="#reserve" class="btn">Reserve</a></nav></header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <small>Mediterranean kitchen · Wine bar</small>
+      <h1>Slow food, <i>long</i> tables.</h1>
+      <p>Seasonal plates from a wood-fired oven, olive oil from our family grove and a list of small-producer wines. Come hungry, stay late.</p>
+      <div class="cta"><a href="#reserve" class="btn">Book a table</a><a href="#menu" class="btn line">See the menu</a></div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="30" ry="22" fill="#c2603a" opacity=".85"/><circle cx="38" cy="46" r="6" fill="#4b5a2a"/><circle cx="58" cy="42" r="5" fill="#4b5a2a"/><circle cx="62" cy="58" r="6" fill="#f0b48f"/><circle cx="44" cy="60" r="4" fill="#efe4cf"/><path d="M30 30q20-14 40 0" stroke="#4b5a2a" stroke-width="2" fill="none"/></svg>
+    </div>
+  </div>
+  <div class="hours"><div class="wrap"><span>Tue–Thu · 18:00–23:00</span><span>Fri–Sun · 12:30–00:00</span><span>22 Vine Street, Old Town</span></div></div>
+</div>
+
+<section id="menu"><div class="wrap">
+  <div class="title"><small>Menu</small><h2>From the garden, the sea & the fire</h2><p>Our menu changes with the market. Here's what's on this week.</p></div>
+  <div class="tabs" id="tabs"><button class="on" data-t="small">Small plates</button><button data-t="fire">From the fire</button><button data-t="sweet">Sweet</button><button data-t="wine">Wine</button></div>
+  <div class="menu" id="menuList"></div>
+</div></section>
+
+<section id="story" class="story"><div class="wrap">
+  <div>
+    <div class="title" style="text-align:left;margin:0"><small>Our story</small></div>
+    <h2>Three generations, one olive grove.</h2>
+    <p>Casa Oliva began as Sunday lunches at our grandmother's table. Today the oil, the herbs and many of the vegetables still come from the same family land.</p>
+    <p>We cook simply, over wood, and let good ingredients speak for themselves.</p>
+    <div class="stats"><div><b>40+</b><span>natural wines</span></div><div><b>1</b><span>wood-fired oven</span></div><div><b>100%</b><span>house olive oil</span></div></div>
+  </div>
+  <div class="tiles" aria-hidden="true"><div>the grove</div><div>the oven</div></div>
+</div></section>
+
+<section id="reserve" class="reserve"><div class="wrap">
+  <div>
+    <div class="title" style="text-align:left;margin:0"><small>Reservations</small></div>
+    <h2>Save your seat at the table</h2>
+    <p>Book online in seconds. For groups over 8 or private dining, leave us a note and we'll be in touch.</p>
+    <ul class="info"><li><span>Address</span><span>22 Vine Street, Old Town</span></li><li><span>Phone</span><span>+30 210 000 0000</span></li><li><span>Closed</span><span>Mondays</span></li></ul>
+  </div>
+  <form id="res" novalidate>
+    <div id="fields" class="grid">
+      <div class="f"><label for="d">Date</label><input type="date" id="d"></div>
+      <div class="f"><label>Guests</label><div class="party" id="party"><button type="button">1</button><button type="button" class="on">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6+</button></div></div>
+      <div class="f full"><label>Time</label><div class="times" id="times"></div></div>
+      <div class="f"><label for="n">Name</label><input id="n" autocomplete="name"></div>
+      <div class="f"><label for="p">Phone or email</label><input id="p" autocomplete="email"></div>
+      <div class="f full"><label for="note">Occasion or allergies (optional)</label><input id="note" placeholder="Birthday, vegetarian, nut allergy…"></div>
+      <div class="full"><div class="err" id="err"></div><button class="btn" style="width:100%">Confirm reservation</button></div>
+    </div>
+    <div class="ok" id="ok" hidden><h3>Grazie!</h3><p id="okText"></p><button type="button" class="btn line" style="color:var(--olive);margin-top:20px" id="again">Make another booking</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© Casa Oliva</span><span>Demo landing page · fictional restaurant</span></div></footer>
+
+<script>
+const menu={
+ small:[["Whipped feta","honey, thyme, charred bread",9,1],["Grilled octopus","fava purée, capers, red onion",16],["Garden salad","tomatoes, cucumber, olives, oregano",11,1],["Courgette fritters","mint yoghurt",10,1]],
+ fire:[["Lamb shoulder","slow-roasted 7 hours, lemon potatoes",26],["Whole sea bream","ladolemono, wild greens",24],["Wood-fired flatbread","tomato, burrata, basil",14,1],["Chicken souvlaki","pita, tzatziki, fries",17]],
+ sweet:[["Olive oil cake","citrus, mascarpone",8,1],["Galaktoboureko","semolina custard, syrup",8,1],["Seasonal fruit","honey, walnuts",7,1]],
+ wine:[["Assyrtiko","Santorini · crisp, mineral",9],["Xinomavro","Naoussa · structured red",10],["Orange Malagousia","skin contact · aromatic",11],["House carafe","red or white, 500 ml",14]]
+};
+const list=document.getElementById('menuList');
+function render(t){list.innerHTML=menu[t].map(([n,d,p,v])=>`<div class="dish"><div><h3>${n}${v?'<span class="v">V</span>':''}</h3><p>${d}</p></div><span class="dots"></span><span class="pr">€${p}</span></div>`).join('')}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.t)});render('small');
+
+const d=document.getElementById('d'),timesEl=document.getElementById('times'),err=document.getElementById('err');
+let guests='2',time='';
+const today=new Date();d.min=today.toISOString().split('T')[0];d.value=d.min;
+document.querySelectorAll('#party button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#party button').forEach(x=>x.classList.toggle('on',x===b));guests=b.textContent;slots()});
+function slots(){
+  time='';const day=new Date(d.value+'T12:00');const wd=day.getDay();
+  if(wd===1){timesEl.innerHTML='<span style="color:var(--muted)">We are closed on Mondays. Please pick another day.</span>';return}
+  const list=wd===5||wd===6||wd===0?['13:00','14:00','15:00','19:00','20:00','21:00','22:00']:['18:30','19:00','19:30','20:00','20:30','21:00','21:30'];
+  // fake availability: deterministic "booked" slots per date + party size
+  const seed=(day.getDate()+guests.length*3);
+  timesEl.innerHTML=list.map((t,i)=>`<button type="button" ${(i*7+seed)%5===0?'disabled':''}>${t}</button>`).join('');
+  timesEl.querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{timesEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));time=b.textContent;err.textContent=''});
+}
+d.onchange=slots;slots();
+document.getElementById('res').onsubmit=e=>{
+  e.preventDefault();const n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim();
+  const m=!d.value?'Please choose a date.':!time?'Please choose a time.':!n?'Please add your name.':p.length<6?'Please add a phone number or email.':'';
+  err.textContent=m;if(m)return;
+  const ds=new Date(d.value+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('okText').textContent=`${n}, your table for ${guests} on ${ds} at ${time} is booked. We'll send a reminder the day before.`;
+  document.getElementById('fields').hidden=true;document.getElementById('ok').hidden=false;
+};
+document.getElementById('again').onclick=()=>{document.getElementById('fields').hidden=false;document.getElementById('ok').hidden=true;slots()};
+</script>
+</body>
+</html>
